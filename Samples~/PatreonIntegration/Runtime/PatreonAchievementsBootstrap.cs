@@ -183,14 +183,6 @@ namespace DryreLHub.SupabaseGameAchievements.Patreon
             try
             {
                 var type = Type.GetType(UnityLocalizationProviderTypeName);
-                if (type == null)
-                {
-                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
-                    {
-                        type = asm.GetType("DryreLHub.SupabaseGameAchievements.Unity.UnityLocalizationProvider");
-                        if (type != null) break;
-                    }
-                }
                 if (type != null)
                 {
                     try { return Activator.CreateInstance(type) as IAchievementLocalizationProvider; }
