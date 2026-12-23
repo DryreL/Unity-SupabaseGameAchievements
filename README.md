@@ -170,6 +170,10 @@ the dashboard, or write your own push script against Unity's current Remote Conf
 extension). Unlike localization tables, this path matters: `Resources.Load` resolves it literally. This
 is always offline-safe and instant — no network, ever.
 
+**SVG icons** work too: put `first_blood.svg` in the same place. The package imports SVGs under `Resources/Achievements/` as
+textured sprites (256 px), so the toast, the dashboard and `Resources.Load<Sprite>` use them like a PNG. This needs Unity 6
+or the `com.unity.vectorgraphics` package. Hosted icons (URLs) must still be PNG or JPG.
+
 **Two icon styles.** The toast can compose its icon in one of two ways, a game-wide choice:
 
 1. **Combined** (default): each achievement's image already contains its own background. Nothing to set up.

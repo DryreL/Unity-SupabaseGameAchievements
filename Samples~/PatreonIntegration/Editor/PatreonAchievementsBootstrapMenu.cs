@@ -16,7 +16,7 @@ namespace DryreLHub.SupabaseGameAchievements.Patreon.Editor
         [MenuItem("Tools/DryreL Hub/Supabase Game Achievements/Setup Achievements (Patreon) In Scene", priority = 100)]
         private static void SetupInScene()
         {
-            var existing = Object.FindFirstObjectByType<PatreonAchievementsBootstrap>(FindObjectsInactive.Include);
+            var existing = Object.FindAnyObjectByType<PatreonAchievementsBootstrap>(FindObjectsInactive.Include);
             if (existing != null)
             {
                 Selection.activeGameObject = existing.gameObject;
